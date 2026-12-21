@@ -26,13 +26,13 @@ const DATOS = {
   // LA CARTA: esto es un borrador, cambialo por tus palabras.
   // Dejá un renglón en blanco entre párrafo y párrafo.
   carta: `
-    Hoy cumplimos dos años desde que estamos juntos, dos años de aventuras y momentos que nos han hecho crecer y aprender juntos.
+    Hoy cumplimos dos años desde que estamos juntos, dos años de burgirs y momentos que nos han hecho reír, crecer y aprender juntos.
 
-    Estoy feliz de poder compartir cada momento con vos, de saber que siempre voy a tener a una compañera incrieble en mi vida. 
+    Estoy feliz de poder compartir cada día con vos, de saber que siempre voy a tener a una compañera increíble en mi vida que me va a sacar una sonrisa cuando lo necesite y de verte crecer día a día.
 
-    Sos mi hogar 
+    Estoy agradecido de haberte podido encontrar y de que la vida nos haya cruzado.
 
-    Te amo.
+    Vamos por más juntos. Te amo mucho.
 `,
 
   // Cómo firmás la carta.

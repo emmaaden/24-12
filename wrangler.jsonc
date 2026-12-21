@@ -1,0 +1,8 @@
+{
+  // Sitio estático: Cloudflare publica tal cual lo que hay en Mai/sitio.
+  "name": "24-12",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./Mai/sitio"
+  }
+}

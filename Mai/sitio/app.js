@@ -13,7 +13,7 @@ const diasJuntos = Math.round((new Date(DATOS.apertura) - new Date(DATOS.comienz
 
 /* ---------------- Textos ---------------- */
 $("titulo").textContent = `Dos años con vos, ${DATOS.nombre}`;
-$("dias").textContent = `Son ${diasJuntos} días. Recién te tiré un corazón por cada uno.`;
+$("dias").textContent = `Son ${diasJuntos} días.`;
 $("sobre-nombre").textContent = DATOS.nombre;
 $("cancion-enlace").href = `https://www.youtube.com/watch?v=${DATOS.cancion}`;
 
