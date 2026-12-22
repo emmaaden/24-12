@@ -164,6 +164,7 @@ const vigia = new IntersectionObserver(([e]) => {
 });
 
 /* ---------------- Fotos ---------------- */
+const fotos = []; // en orden: 1, 2, 3...
 function cargarImagen(src) {
   return new Promise((bien, mal) => {
     const img = new Image();
@@ -196,11 +197,8 @@ async function prepararFotos() {
     img.width = img.naturalWidth;
     img.height = img.naturalHeight;
     boton.append(img);
-    boton.addEventListener("click", () => {
-      $("visor-foto").src = img.src;
-      $("visor-foto").alt = img.alt;
-      $("visor").showModal();
-    });
+    const lugar = fotos.push(img) - 1;
+    boton.addEventListener("click", () => abrirVisor(lugar));
     figura.append(boton);
     if (texto) {
       const pie = document.createElement("figcaption");
@@ -224,7 +222,74 @@ async function prepararFotos() {
   }
 }
 
-$("visor").addEventListener("click", () => $("visor").close());
+/* ---------------- Foto ampliada ---------------- */
+const DURACION_PASE = 1200; // milisegundos que tarda en pasar de una foto a otra
+let fotoAbierta = 0;
+let pasando = false;
+
+function copiaDe(lugar) {
+  const img = new Image();
+  img.src = fotos[lugar].src;
+  img.alt = fotos[lugar].alt;
+  img.draggable = false;
+  return img;
+}
+
+// Deja listas la foto anterior y la siguiente, así el toque responde enseguida.
+let vecinas = new Map();
+function prepararVecinas() {
+  const listas = new Map();
+  for (const lugar of [fotoAbierta - 1, fotoAbierta + 1]) {
+    if (!fotos[lugar]) continue;
+    const img = vecinas.get(lugar) || copiaDe(lugar);
+    img.decode().catch(() => {});
+    listas.set(lugar, img);
+  }
+  vecinas = listas;
+}
+
+function abrirVisor(lugar) {
+  fotoAbierta = lugar;
+  pasando = false;
+  $("visor-fotos").replaceChildren(copiaDe(lugar));
+  $("visor").showModal();
+  prepararVecinas();
+}
+
+// paso: 1 avanza, -1 vuelve. Mientras dura el pase, los toques no cuentan.
+async function pasarFoto(paso) {
+  const destino = fotoAbierta + paso;
+  if (pasando || destino < 0 || destino >= fotos.length) return;
+  pasando = true;
+
+  const vieja = $("visor-fotos").firstElementChild;
+  const nueva = vecinas.get(destino) || copiaDe(destino);
+  await nueva.decode().catch(() => {});
+  if (!vieja.isConnected || !$("visor").open) return; // la cerró mientras cargaba
+
+  fotoAbierta = destino;
+  $("visor-fotos").append(nueva);
+  const corrida = quieto ? 0 : 40 * paso;
+  const tiempo = { duration: DURACION_PASE, easing: "ease-in-out", fill: "both" };
+  vieja.animate({ opacity: [1, 0], transform: ["none", `translateX(${-corrida}px)`] }, tiempo);
+  const entrada = nueva.animate({ opacity: [0, 1], transform: [`translateX(${corrida}px)`, "none"] }, tiempo);
+  await entrada.finished.catch(() => {});
+  if (!nueva.isConnected) return; // la cerró en el medio del pase
+
+  vieja.remove();
+  entrada.cancel(); // la foto ya quedó en su lugar, no hace falta la animación
+  pasando = false;
+  prepararVecinas();
+}
+
+$("visor").addEventListener("click", (e) => {
+  if (e.target.closest("#visor-cerrar")) $("visor").close();
+  else pasarFoto(e.clientX >= innerWidth / 2 ? 1 : -1);
+});
+$("visor").addEventListener("close", () => {
+  $("visor-fotos").replaceChildren();
+  vecinas = new Map();
+});
 
 /* ---------------- Carta ---------------- */
 $("sobre").addEventListener("click", () => {

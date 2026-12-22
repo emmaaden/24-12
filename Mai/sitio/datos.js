@@ -7,7 +7,7 @@ const DATOS = {
   nombre: "Amorchito",
 
   // Cuándo se abre. El -03:00 es la hora de Argentina.
-  apertura: "2026-12-20T00:00:00-03:00",
+  apertura: "2026-12-24T00:00:00-03:00",
 
   // Desde cuándo están juntos. Se usa para contar los días.
   comienzo: "2024-12-24T00:00:00-03:00",
