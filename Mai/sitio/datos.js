@@ -15,6 +15,9 @@ const DATOS = {
   // El código del video de YouTube (lo que va después de "v=").
   cancion: "-LJ47NoarSg",
 
+  // Desde qué segundo arranca la canción.
+  cancionDesde: 4,
+
   // FOTOS: guardalas en la carpeta "fotos" con los nombres 1.jpg, 2.jpg, 3.jpg...
   // sin saltear números. También sirven .jpeg, .png y .webp.
   // Si querés ponerle un texto a alguna, agregalo acá con su número:

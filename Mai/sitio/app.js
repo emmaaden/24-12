@@ -15,7 +15,8 @@ const diasJuntos = Math.round((new Date(DATOS.apertura) - new Date(DATOS.comienz
 $("titulo").textContent = `Dos años con vos, ${DATOS.nombre}`;
 $("dias").textContent = `Son ${diasJuntos} días.`;
 $("sobre-nombre").textContent = DATOS.nombre;
-$("cancion-enlace").href = `https://www.youtube.com/watch?v=${DATOS.cancion}`;
+const cancionDesde = DATOS.cancionDesde ?? 0;
+$("cancion-enlace").href = `https://www.youtube.com/watch?v=${DATOS.cancion}&t=${cancionDesde}s`;
 
 function parrafo(texto, clase) {
   const p = document.createElement("p");
@@ -132,13 +133,18 @@ function prepararCancion() {
   window.onYouTubeIframeAPIReady = () => {
     video = new YT.Player("reproductor", {
       videoId: DATOS.cancion,
-      playerVars: { playsinline: 1, rel: 0, loop: 1, playlist: DATOS.cancion },
+      playerVars: { playsinline: 1, rel: 0, start: cancionDesde },
       events: {
         onReady: () => {
           videoListo = true;
           if (quiereSonar) video.playVideo();
         },
         onStateChange: ({ data }) => {
+          // Al terminar vuelve a empezar, también desde ese segundo.
+          if (data === 0) {
+            video.seekTo(cancionDesde, true);
+            video.playVideo();
+          }
           $("musica").textContent = data === 1 || data === 3 ? "Pausar" : "Poner música";
         },
         onError: sinVideo,
